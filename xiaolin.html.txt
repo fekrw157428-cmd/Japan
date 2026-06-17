@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小淋 JAPAN V5</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+html{scroll-behavior:smooth}
+body{background:#0f172a;color:white}
+.hero{
+min-height:100vh;
+background:linear-gradient(rgba(2,6,23,.75),rgba(15,23,42,.92)),
+url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;background-position:center;
+}
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);transition:.3s}
+.glass:hover{transform:translateY(-6px)}
+.float-btn{position:fixed;right:20px;bottom:20px;z-index:999}
+</style>
+</head>
+<body>
+
+<section class="hero flex items-center justify-center p-6">
+<div class="text-center max-w-4xl">
+<div class="glass inline-block px-4 py-2 rounded-full mb-6">🇯🇵 常驻日本 · 专业代购</div>
+<h1 class="text-6xl md:text-7xl font-black">小淋 JAPAN</h1>
+<p class="mt-6 text-2xl">你想要的日本商品 · 我帮你买到手</p >
+<p class="mt-3 text-gray-300">煤炉代切 · 各平台代购 · 线下跑店</p >
+
+<div class="mt-8 flex gap-3 justify-center flex-wrap">
+<button onclick="openQR()" class="bg-green-600 px-6 py-3 rounded-xl">微信咨询</button>
+<a href=" " target="_blank" class="bg-red-500 px-6 py-3 rounded-xl">小红书</a >
+<button onclick="copyWx()" class="bg-purple-600 px-6 py-3 rounded-xl">复制微信</button>
+</div>
+</div>
+</section>
+
+<div class="max-w-6xl mx-auto p-6">
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">关于我</h2>
+<p>你好，我是小淋，常驻日本大阪。提供煤炉代切、日本代购、线下跑店采购、集运打包等服务。</p >
+</div>
+
+<div class="grid md:grid-cols-4 gap-6 mb-8">
+<div class="glass p-6 rounded-3xl">煤炉代切</div>
+<div class="glass p-6 rounded-3xl">平台代购</div>
+<div class="glass p-6 rounded-3xl">线下跑店</div>
+<div class="glass p-6 rounded-3xl">集运打包</div>
+</div>
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">代购流程</h2>
+<p>① 发送商品链接或截图</p >
+<p>② 确认报价</p >
+<p>③ 下单购买</p >
+<p>④ 收货验货</p >
+<p>⑤ 国际发货</p >
+<p>⑥ 签收确认</p >
+</div>
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">收费标准</h2>
+<p>当前汇率：1日元 = 0.045人民币</p ><br>
+<p>煤炉代切：0手续费（拍不到不收费）</p ><br>
+<p>平台代购：商品价格 × 2%</p ><br>
+<p>国际直邮：80元/kg，1kg起运，500g一档，直接邮寄到家</p ><br>
+<p>国际拼邮：8元/50g，50g一档计费</p ><br>
+<p>国内快递：山东省内10元，省外12元起</p >
+</div>
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">商品报价计算器</h2>
+<p class="text-gray-300 mb-3">当前汇率：1日元 = 0.045人民币</p >
+<input id="yen" type="number" placeholder="输入商品价格（日元）" class="w-full p-3 rounded text-black">
+<div id="result" class="mt-5"></div>
+</div>
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">留言咨询</h2>
+<form action="mailto:517096463@qq.com" method="post" enctype="text/plain">
+<input class="w-full p-3 rounded text-black mb-3" placeholder="昵称">
+<input class="w-full p-3 rounded text-black mb-3" placeholder="联系方式">
+<input class="w-full p-3 rounded text-black mb-3" placeholder="商品链接">
+<textarea class="w-full p-3 rounded text-black mb-3" placeholder="留言内容"></textarea>
+<button class="bg-blue-600 px-5 py-3 rounded-xl">提交咨询</button>
+</form>
+</div>
+
+<div class="glass p-8 rounded-3xl mb-8">
+<h2 class="text-3xl font-bold mb-4">联系方式</h2>
+<p>微信：eyu27748148865</p >
+<p>邮箱：517096463@qq.com</p >
+</div>
+
+</div>
+
+<button class="float-btn bg-green-600 px-5 py-4 rounded-full" onclick="openQR()">微信咨询</button>
+
+<div id="qr" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85)">
+<div style="max-width:420px;margin:40px auto;background:white;padding:20px;border-radius:20px;text-align:center">
+< img src="1000013330.png" style="width:100%">
+<button onclick="closeQR()">关闭</button>
+</div>
+</div>
+
+<script>
+function copyWx(){navigator.clipboard.writeText('eyu27748148865');alert('微信号已复制');}
+function openQR(){document.getElementById('qr').style.display='block';}
+function closeQR(){document.getElementById('qr').style.display='none';}
+document.getElementById('yen').addEventListener('input',function(){
+let y=parseFloat(this.value)||0;
+let r=y*0.045;
+let fee=r*0.02;
+let total=r+fee;
+document.getElementById('result').innerHTML=`商品价格：${y}日元<br>人民币：¥${r.toFixed(2)}<br>手续费(2%)：¥${fee.toFixed(2)}<hr style="margin:10px 0">预估总价：<b>¥${total.toFixed(2)}</b>`;
+});
+</script>
+
+</body>
+</html>
